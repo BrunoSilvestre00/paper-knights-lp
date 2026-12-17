@@ -68,6 +68,11 @@ test('video is web-sized, user-initiated and keyboard-accessible',async()=>{
   assert.match(html,/class="skip-link"/);
   assert.match(await readFile(path.join(root,'styles.css'),'utf8'),/prefers-reduced-motion/);
 });
+test('teaser loads YouTube only after a click and still works as a link',async()=>{
+  assert.doesNotMatch(html,/<iframe/);
+  assert.match(html,/id="play-teaser" href="https:\/\/youtu\.be\//);
+  assert.match(await readFile(path.join(root,'app.js'),'utf8'),/youtube-nocookie\.com\/embed\//);
+});
 test('no secrets, game source, executable or giant media are published',async()=>{
   async function walk(folder){for(const entry of await readdir(folder,{withFileTypes:true})){const file=path.join(folder,entry.name);if(entry.isDirectory())await walk(file);else{assert.ok((await stat(file)).size<25*1024*1024,file);assert.doesNotMatch(entry.name,/\.(?:exe|dll|so|pck|cfg)$/i);}}}
   await walk(path.join(root,'assets'));

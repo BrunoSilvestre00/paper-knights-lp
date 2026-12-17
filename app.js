@@ -117,7 +117,21 @@ function startVideo(){video.play().catch(() => { /* The native controls remain a
 playVideo.addEventListener('click',() => {startVideo();video.focus();});
 video.addEventListener('play',() => {playVideo.hidden=true;});
 video.addEventListener('ended',() => {playVideo.hidden=false;});
-$('#watch').addEventListener('click',startVideo);
+// YouTube only loads after the click; without JavaScript the cover is a plain link to the video.
+function startTeaser(event){
+  const cover=$('#play-teaser');
+  if(event.currentTarget===cover)event.preventDefault();
+  if(!cover)return;
+  const player=document.createElement('iframe');
+  player.src='https://www.youtube-nocookie.com/embed/7-XAPHKuKpM?autoplay=1&rel=0&playsinline=1';
+  player.title=translations[locale].teaserLabel;
+  player.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+  player.allowFullscreen=true;
+  player.referrerPolicy='strict-origin-when-cross-origin';
+  cover.replaceWith(player);player.focus({preventScroll:true});
+}
+$('#play-teaser').addEventListener('click',startTeaser);
+$('#watch').addEventListener('click',startTeaser);
 const menuToggle=$('.nav-toggle');
 function toggleMenu(open){menuToggle.setAttribute('aria-expanded',String(open));$('.nav-links').classList.toggle('is-open',open);}
 menuToggle.addEventListener('click',() => toggleMenu(menuToggle.getAttribute('aria-expanded')!=='true'));

@@ -56,7 +56,8 @@ stores: {
 ```
 
 Campos vazios mantêm a indicação de lançamento futuro. Não há links de loja
-fictícios na página. O vídeo não toca automaticamente nem carrega até o visitante
+fictícios na página. O teaser é do YouTube e só carrega depois do clique (sem cookies até lá).
+O vídeo de gameplay não toca automaticamente nem carrega até o visitante
 solicitar. Fontes e imagens são locais; não há rastreamento ou formulários.
 
 ## Idiomas e conteúdo
