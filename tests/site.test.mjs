@@ -78,3 +78,14 @@ test('no secrets, game source, executable or giant media are published',async()=
   const workflow=await readFile(path.join(root,'.github/workflows/pages.yml'),'utf8');
   assert.match(workflow,/workflow_dispatch:/);assert.match(workflow,/path: _site/);
 });
+test('terms and privacy exist in all three languages and are published and linked',async()=>{
+  const build=await readFile(path.join(root,'scripts/build.mjs'),'utf8');
+  for(const file of ['terms.html','privacy.html']){
+    const page=await readFile(path.join(root,file),'utf8');
+    const articles=page.split('<article ').slice(1);
+    assert.deepEqual(articles.map(a=>a.match(/lang="([^"]+)"/)[1]),Object.keys(translations));
+    assert.equal(new Set(articles.map(a=>(a.match(/<(?:h2|li)>/g)||[]).length)).size,1,file);
+    for(const article of articles)assert.match(article,/paperknights\.game@gmail\.com/);
+    assert.ok(html.includes(`href="./${file}"`));assert.ok(build.includes(`'${file}'`));
+  }
+});

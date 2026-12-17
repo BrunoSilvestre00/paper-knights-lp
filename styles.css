@@ -34,3 +34,6 @@
 @media(max-width:560px){.achievement-grid{gap:20px 14px;margin-top:34px}.achievement-grid img{border-width:4px}.achievement-grid figcaption{font-size:.85rem;margin-top:11px}}
 /* The game stretches every card to the same 375x288 frame. */
 .realm-card>img:first-child{width:100%;height:auto;aspect-ratio:375/288;object-fit:fill}
+/* Terms and privacy pages. */
+.legal-page{background:var(--paper-light)}.legal{max-width:760px;margin:auto;padding:60px 24px 80px;color:var(--ink);line-height:1.75}.legal h1{font-family:var(--serif);font-size:clamp(2rem,5vw,2.9rem);line-height:1.15;margin:0 0 8px}.legal h2{font-family:var(--serif);font-size:1.35rem;margin:38px 0 10px}.legal p{max-width:none;margin:0 0 14px}.legal ul{margin:0 0 14px;padding-left:22px}.legal li{margin-bottom:8px}.legal a{color:#6b2f8a;text-decoration:underline}.legal-date{color:var(--muted);font-size:.9rem}.legal p.legal-links{display:flex;flex-wrap:wrap;gap:24px;margin-top:46px;padding-top:24px;border-top:1px solid var(--line)}
+.footer .footer-legal{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;font-size:.8rem}.footer-legal a{text-decoration:underline;text-underline-offset:3px}
