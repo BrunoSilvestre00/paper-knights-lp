@@ -35,7 +35,7 @@ for source,box,name in [
     width=1280 if name in ('teaser','shot-roulette') else 1000
     im.resize((width,round(width*im.height/im.width)),Image.Resampling.LANCZOS).save(OUT/f'{name}.webp','WEBP',quality=84,method=6)
 
-for name in ['JACKPOT', 'DAILY_STREAK_10', 'DEFEAT_STORMY_SEAS', 'HOME_TEAM', 'DEFEAT_WILD_LEGENDS', 'LOCK_EMPTY']:
+for name in ['JACKPOT', 'DAILY_STREAK_10', 'COMPENDIUM_100', 'HOME_TEAM', 'LOCK_EMPTY', 'ALL_ACHIEVEMENTS']:
     im=Image.open(GAME/f'assets/achievements/ACH_{name}_achieved.jpg').convert('RGB').resize((260,260),Image.Resampling.LANCZOS)
     (OUT/'achievements').mkdir(exist_ok=True);im.save(OUT/'achievements'/f'{name.lower()}.webp','WEBP',quality=86,method=6)
 
