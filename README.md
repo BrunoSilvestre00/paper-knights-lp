@@ -78,6 +78,7 @@ as imagens a partir de outro checkout, use Python com Pillow:
 
 ```sh
 python scripts/prepare_assets.py --game /caminho/para/paper-knights
+python scripts/fit_badges.py  # encaixa cada badge sobre a linha preta do cartão
 ```
 
 Vídeos ficam no YouTube, nunca neste repositório. Para trocar o teaser, mude o ID
