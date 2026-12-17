@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#281238">
+  <meta name="description" content="Um pequeno mundo de papel. Grandes decisões. Conheça Paper Knights, uma aventura de estratégia por turnos com roletas e mais de 100 personagens.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Paper Knights — Sua próxima jogada muda tudo">
+  <meta property="og:description" content="Monte seu trio, combine sinergias e conquiste um mundo feito de papel.">
+  <meta property="og:image" content="https://brunosilvestre00.github.io/paper-knights-lp/assets/social.jpg">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Paper Knights — Sua próxima jogada muda tudo</title>
+  <link rel="icon" type="image/webp" href="./assets/favicon.webp">
+  <link rel="preload" href="./assets/BreeSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Ir para o conteúdo</a>
+  <header class="header">
+    <div class="nav-shell">
+      <a class="brand" href="#home" aria-label="Paper Knights"><img src="./assets/logo.webp" width="150" height="85" alt="Paper Knights"></a>
+      <nav class="nav-links" id="main-nav" aria-label="Menu" data-i18n-aria="navLabel">
+        <a href="#gameplay" data-i18n="navGame">O jogo</a><a href="#realms" data-i18n="navRealms">Reinos</a><a href="#characters" data-i18n="navCharacters">Personagens</a><a class="mobile-play-link" href="#play" data-i18n="navPlay">Onde jogar</a>
+      </nav>
+      <div class="nav-right">
+        <div class="languages" role="group" aria-label="Idioma" data-i18n-aria="language">
+          <button type="button" class="flag" data-locale="pt-BR" aria-label="Português (Brasil)" title="Português (Brasil)" aria-pressed="true"><img src="./assets/flags/pt_BR.webp" width="36" height="36" alt=""></button>
+          <button type="button" class="flag" data-locale="en-US" aria-label="English (US)" title="English (US)" aria-pressed="false"><img src="./assets/flags/en_US.webp" width="36" height="36" alt=""></button>
+          <button type="button" class="flag" data-locale="es-ES" aria-label="Español" title="Español" aria-pressed="false"><img src="./assets/flags/es_ES.webp" width="36" height="36" alt=""></button>
+        </div>
+        <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
+        <a href="#play" class="button button-small" data-i18n="navPlay">Onde jogar</a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-scene" aria-hidden="true"></div>
+      <div class="hero-grain" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow light"><span class="tiny-crown" aria-hidden="true">♛</span> <span data-i18n="heroEyebrow">UM MUNDO DE PAPEL. UMA GRANDE AVENTURA.</span></p>
+          <h1 id="hero-title"><span data-i18n="heroTitle">Pequenos cavaleiros.</span><span class="gold" data-i18n="heroTitleGold">Grandes decisões.</span></h1>
+          <p class="hero-description" data-i18n="heroBody">Monte seu trio, gire a roleta e transforme cada combinação em uma nova estratégia. A próxima grande batalha acontece sobre a mesa.</p>
+          <div class="hero-actions"><a class="button" href="#gameplay"><svg width="17" height="18" viewBox="0 0 18 20" aria-hidden="true"><path d="M2 1 17 10 2 19Z" fill="currentColor"/></svg><span data-i18n="heroAction">Veja em ação</span></a><a class="text-link" href="#realms" data-i18n="heroExplore">Explore os reinos</a></div>
+          <p class="development-note" data-i18n="development">Uma aventura independente em desenvolvimento</p>
+        </div>
+        <div class="hero-party" aria-hidden="true">
+          <div class="party-glow"></div>
+          <img class="hero-piece hero-tank" src="./assets/characters/default_tank.webp" width="280" height="420" alt="">
+          <img class="hero-piece hero-ranged" src="./assets/characters/default_ranged.webp" width="280" height="420" alt="">
+          <img class="hero-piece hero-melee" src="./assets/characters/default_melee.webp" width="310" height="460" alt="">
+          <span class="paper-tag tag-top" data-i18n="tagStrategy">Sua estratégia.</span><span class="paper-tag tag-bottom" data-i18n="tagAdventure">Sua aventura.</span>
+        </div>
+      </div>
+      <div class="hero-facts container"><span><strong>100+</strong><span data-i18n="factCharacters">personagens jogáveis</span></span><span><strong>36</strong><span data-i18n="factRealms">domínios para descobrir</span></span><span><strong>3</strong><span data-i18n="factWorlds">mundos de papel</span></span><span class="fact-last"><img src="./assets/icons/class_melee.webp" width="34" height="34" alt=""><span data-i18n="factTurns">Combate por turnos.<br>Decisões que importam.</span></span></div>
+    </section>
+
+    <section class="paper-section gameplay-section" id="gameplay" aria-labelledby="gameplay-title">
+      <div class="container gameplay-layout">
+        <div class="section-copy">
+          <p class="eyebrow" data-i18n="gameEyebrow">SORTE NA MÁQUINA. ESTRATÉGIA NA MESA.</p>
+          <h2 id="gameplay-title"><span data-i18n="gameTitle">Cada giro abre</span><em data-i18n="gameTitleEm">novas possibilidades.</em></h2>
+          <p data-i18n="gameBody">Uma roleta. Seis espaços. E muitas formas de virar o jogo. Escolha o que manter e encontre a combinação certa para seu time agir.</p>
+          <ol class="game-steps">
+            <li><span class="step-icon"><img src="./assets/icons/class_ranged.webp" width="38" height="38" alt=""></span><div><h3 data-i18n="spinTitle">Gire</h3><p data-i18n="spinBody">Descubra as possibilidades da rodada.</p></div></li>
+            <li><span class="step-icon"><img src="./assets/icons/class_tank.webp" width="38" height="38" alt=""></span><div><h3 data-i18n="lockTitle">Trave</h3><p data-i18n="lockBody">Guarde os símbolos que fazem parte do seu plano.</p></div></li>
+            <li><span class="step-icon"><img src="./assets/icons/class_melee.webp" width="38" height="38" alt=""></span><div><h3 data-i18n="fightTitle">Conquiste</h3><p data-i18n="fightBody">Erga a defesa, ataque e derrube o castelo rival.</p></div></li>
+          </ol>
+        </div>
+        <div class="gameplay-media">
+          <div class="media-pin" aria-hidden="true"></div>
+          <div class="video-frame"><video id="gameplay-video" controls playsinline preload="none" poster="./assets/gameplay.webp" data-i18n-aria="videoLabel" aria-label="Gameplay de Paper Knights"><source src="./assets/gameplay.mp4" type="video/mp4"><span data-i18n="videoFallback">Seu navegador não consegue reproduzir este vídeo.</span></video></div>
+          <div class="screenshot-note"><span aria-hidden="true">✦</span><span data-i18n="realGameplay">Gameplay real. Peças de papel, batalhas de verdade.</span></div>
+          <img class="floating-knight" src="./assets/characters/verdant_fields_melee.webp" width="150" height="205" alt="" aria-hidden="true" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="realms-section" id="realms" aria-labelledby="realms-title">
+      <div class="container">
+        <div class="center-heading"><p class="eyebrow light" data-i18n="realmsEyebrow">UM REINO NUNCA É IGUAL AO OUTRO</p><h2 id="realms-title" data-i18n="realmsTitle">Uma mesa. Mundos inteiros.</h2><p data-i18n="realmsBody">Florestas encantadas, montanhas de lava e fronteiras do espaço. Cada domínio tem sua própria identidade, personagens e sinergia.</p></div>
+        <div class="world-tabs" role="tablist" aria-label="Mundos" data-i18n-aria="worldsLabel"><button role="tab" id="world-tab-0" aria-controls="realm-panel" aria-selected="true" data-world="0" data-i18n="worldOne">Mundo I</button><button role="tab" id="world-tab-1" aria-controls="realm-panel" aria-selected="false" tabindex="-1" data-world="1" data-i18n="worldTwo">Mundo II</button><button role="tab" id="world-tab-2" aria-controls="realm-panel" aria-selected="false" tabindex="-1" data-world="2" data-i18n="worldThree">Mundo III</button></div>
+        <div id="realm-panel" role="tabpanel" aria-labelledby="world-tab-0" tabindex="0"><div class="realms-grid" id="realms-grid"></div></div>
+        <div class="center-action"><button class="button button-outline" type="button" id="more-realms" data-i18n="moreRealms">Descubra mais reinos</button></div>
+      </div>
+    </section>
+
+    <section class="paper-section characters-section" id="characters" aria-labelledby="characters-title">
+      <div class="container characters-layout">
+        <div class="section-copy character-copy"><p class="eyebrow" data-i18n="charactersEyebrow">SEU TIME, DO SEU JEITO</p><h2 id="characters-title"><span data-i18n="charactersTitle">O trio perfeito</span><em data-i18n="charactersTitleEm">tem a sua cara.</em></h2><p data-i18n="charactersBody">Recrute seus favoritos entre mais de 100 personagens. Combine três classes, descubra sinergias entre domínios e encontre seu jeito de vencer.</p><div class="role-tabs" role="tablist" aria-label="Classes" data-i18n-aria="classesLabel"><button role="tab" id="role-tab-tank" aria-selected="true" aria-controls="character-panel" data-role="tank"><img src="./assets/icons/class_tank.webp" width="30" height="30" alt=""><span>Tank</span></button><button role="tab" id="role-tab-melee" aria-selected="false" aria-controls="character-panel" tabindex="-1" data-role="melee"><img src="./assets/icons/class_melee.webp" width="30" height="30" alt=""><span>Melee</span></button><button role="tab" id="role-tab-ranged" aria-selected="false" aria-controls="character-panel" tabindex="-1" data-role="ranged"><img src="./assets/icons/class_ranged.webp" width="30" height="30" alt=""><span>Ranged</span></button></div><p class="role-description" id="role-description"></p><div class="synergy-note"><span aria-hidden="true">✦</span><p data-i18n="synergyNote">O domínio de cada peça importa. Quanto mais aliados do mesmo reino, mais forte sua sinergia.</p></div></div>
+        <div id="character-panel" role="tabpanel" aria-labelledby="role-tab-tank" tabindex="0"><div class="character-grid" id="character-grid"></div></div>
+      </div>
+    </section>
+
+    <section class="modes-section" aria-labelledby="modes-title"><div class="container"><div class="center-heading"><p class="eyebrow light" data-i18n="modesEyebrow">A MESA ESTÁ POSTA</p><h2 id="modes-title" data-i18n="modesTitle">Sempre uma nova batalha.</h2></div><div class="mode-grid"><article class="mode"><img src="./assets/icons/book.webp" width="76" height="76" alt="" loading="lazy"><h3 data-i18n="storyTitle">Escreva sua história</h3><p data-i18n="storyBody">Atravesse três mundos, enfrente mini-chefes e desafie o Criador em uma campanha feita de descobertas.</p><span data-i18n="storyTag">Campanha solo</span></article><article class="mode"><img src="./assets/icons/multiplayer.webp" width="76" height="76" alt="" loading="lazy"><h3 data-i18n="duelTitle">Encontre seu rival</h3><p data-i18n="duelBody">Leve suas combinações para duelos multiplayer. Dois times, dois estilos e um tabuleiro compartilhado.</p><span data-i18n="duelTag">Multiplayer 1v1</span></article><article class="mode"><img src="./assets/icons/daily.webp" width="76" height="76" alt="" loading="lazy"><h3 data-i18n="dailyTitle">Volte para o desafio</h3><p data-i18n="dailyBody">Uma nova combinação de personagens espera por você a cada dia. Adapte a estratégia e mantenha sua sequência.</p><span data-i18n="dailyTag">Desafios diários</span></article></div></div></section>
+
+    <section class="play-section paper-section" id="play" aria-labelledby="play-title"><div class="container play-layout"><div class="play-art" aria-hidden="true"><img src="./assets/characters/rising_sun_lands_melee.webp" width="220" height="340" alt="" loading="lazy"><img src="./assets/characters/frozen_lands_tank.webp" width="230" height="340" alt="" loading="lazy"></div><div class="play-copy"><p class="eyebrow" data-i18n="playEyebrow">A PRÓXIMA JOGADA É SUA</p><h2 id="play-title" data-i18n="playTitle">Uma grande aventura está tomando forma.</h2><p data-i18n="playBody">Estamos preparando as páginas oficiais. Em breve, você poderá encontrar Paper Knights nas suas plataformas favoritas.</p><div id="store-links" class="store-links"></div><p class="availability-note" data-i18n="availabilityNote">Em desenvolvimento. Sem data de lançamento anunciada.</p></div></div></section>
+
+    <section class="faq-section"><div class="container faq-layout"><h2 data-i18n="faqTitle">Antes da primeira jogada.</h2><div class="faq-list"><details><summary data-i18n="faqAvailableQ">Já posso jogar?</summary><p data-i18n="faqAvailableA">As páginas oficiais da Steam, itch.io e Google Play ainda estão sendo preparadas. Os links serão adicionados aqui quando estiverem disponíveis.</p></details><details><summary data-i18n="faqLanguageQ">O jogo tem outros idiomas?</summary><p data-i18n="faqLanguageA">Sim! O jogo tem textos em dez idiomas, incluindo português, inglês e espanhol. Esta página está disponível nesses três idiomas.</p></details><details><summary data-i18n="faqControlsQ">Posso jogar com controle?</summary><p data-i18n="faqControlsA">Sim. O jogo oferece suporte a controles Xbox e PlayStation, além de teclado e mouse.</p></details></div></div></section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><a href="#home" aria-label="Paper Knights"><img src="./assets/logo.webp" width="130" height="75" alt="Paper Knights" loading="lazy"></a><p><span>© <span id="year">2026</span> Bruno Ap. Silvestre.</span><span data-i18n="footerRights">Feito de papel. Criado com imaginação.</span></p><a href="#home" data-i18n="backTop">Voltar ao topo</a></div></footer>
+  <noscript><p class="noscript-note">Ative o JavaScript para trocar o idioma e explorar todos os reinos. Enable JavaScript to switch languages and explore every realm.</p></noscript>
+</body>
+</html>

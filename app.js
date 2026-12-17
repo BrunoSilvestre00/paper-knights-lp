@@ -1,0 +1,112 @@
+import config from './site.config.js';
+import { translations, resolveLocale } from './i18n.js';
+import { realms, characters } from './game-data.js';
+import { platformIcons } from './platform-icons.js';
+
+const $ = (selector) => document.querySelector(selector);
+let savedLocale;
+try { savedLocale = localStorage.getItem('paper-knights-locale'); } catch { /* Storage can be unavailable in private contexts. */ }
+let locale = resolveLocale(new URL(location.href).searchParams.get('lang'),savedLocale,navigator.language,config.defaultLocale);
+let selectedWorld = 0;
+let selectedRole = 'tank';
+let expandedRealms = false;
+
+function renderRealms() {
+  const all = realms.filter((realm) => realm.world === selectedWorld);
+  const visible = expandedRealms ? all : all.slice(0,3);
+  $('#realms-grid').replaceChildren(...visible.map((realm) => {
+    const article = document.createElement('article');
+    article.className = 'realm-card';
+    const art = document.createElement('img');
+    art.src = `./assets/realms/${realm.id}.webp`;art.alt = '';art.loading='lazy';art.width=700;art.height=536;
+    const badge = document.createElement('img');
+    badge.className='realm-badge';badge.src=`./assets/badges/${realm.id}.webp`;badge.alt='';badge.loading='lazy';badge.width=110;badge.height=140;
+    const title = document.createElement('h3');title.textContent=realm.names[locale];
+    article.append(art,badge,title);
+    return article;
+  }));
+  const more=$('#more-realms');
+  more.textContent=translations[locale][expandedRealms?'fewerRealms':'moreRealms'];
+  more.setAttribute('aria-expanded',String(expandedRealms));
+  more.setAttribute('aria-controls','realm-panel');
+  $('#realm-panel').setAttribute('aria-labelledby',`world-tab-${selectedWorld}`);
+  document.querySelectorAll('[data-world]').forEach((button) => {
+    const active=Number(button.dataset.world)===selectedWorld;
+    button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;
+  });
+}
+
+function renderCharacters() {
+  const visible=characters.filter((entry) => entry.role===selectedRole && !entry.id.startsWith('default_')).slice(0,6);
+  $('#character-grid').replaceChildren(...visible.map((entry) => {
+    const article=document.createElement('article');article.className='character-card';
+    const image=document.createElement('img');image.src=`./assets/characters/${entry.id}.webp`;image.alt='';image.loading='lazy';image.width=300;image.height=420;
+    const name=document.createElement('h3');name.textContent=entry.names[locale];
+    article.append(image,name);return article;
+  }));
+  $('#role-description').textContent=translations[locale][selectedRole+'Description'];
+  $('#character-panel').setAttribute('aria-labelledby',`role-tab-${selectedRole}`);
+  document.querySelectorAll('[data-role]').forEach((button) => {
+    const active=button.dataset.role===selectedRole;
+    button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;
+  });
+}
+
+function renderStores() {
+  $('#store-links').replaceChildren(...Object.entries({steam:'Steam',itch:'itch.io',play:'Google Play'}).map(([id,name]) => {
+    const value=config.stores[id];
+    const url=typeof value==='string' && /^https:\/\//i.test(value)?value:'';
+    const element=document.createElement(url?'a':'div');element.className='store-button';
+    if(url){element.href=url;element.target='_blank';element.rel='noopener noreferrer';}
+    else {element.setAttribute('aria-disabled','true');}
+    element.innerHTML=platformIcons[id];
+    const label=document.createElement('span');
+    const title=document.createElement('strong');title.textContent=name;
+    const status=document.createElement('small');status.textContent=translations[locale][url?'storeAction':'soon'];
+    label.append(title,status);element.append(label);return element;
+  }));
+}
+
+function setLocale(next,{updateUrl=true}={}) {
+  locale=next;
+  document.documentElement.lang=locale;
+  document.title=translations[locale].pageTitle;
+  document.querySelector('meta[name=description]').content=translations[locale].metaDescription;
+  document.querySelector('meta[property="og:title"]').content=translations[locale].pageTitle;
+  document.querySelector('meta[property="og:description"]').content=translations[locale].metaDescription;
+  document.querySelector('meta[property="og:locale"]').content=locale.replace('-','_');
+  document.querySelectorAll('[data-i18n]').forEach((element) => { element.textContent=translations[locale][element.dataset.i18n]; });
+  document.querySelectorAll('[data-i18n-aria]').forEach((element) => { element.setAttribute('aria-label',translations[locale][element.dataset.i18nAria]); });
+  document.querySelectorAll('[data-locale]').forEach((button) => button.setAttribute('aria-pressed',String(button.dataset.locale===locale)));
+  renderRealms();renderCharacters();renderStores();
+  try { localStorage.setItem('paper-knights-locale',locale); } catch { /* Nonessential preference. */ }
+  if(updateUrl){const url=new URL(location.href);url.searchParams.set('lang',locale);history.replaceState(null,'',url);}
+}
+
+function keyboardTabs(selector,callback) {
+  const tabs=[...document.querySelectorAll(selector)];
+  tabs.forEach((button,index) => button.addEventListener('keydown',(event) => {
+    let next=index;
+    if(event.key==='ArrowRight')next=(index+1)%tabs.length;
+    else if(event.key==='ArrowLeft')next=(index-1+tabs.length)%tabs.length;
+    else if(event.key==='Home')next=0;
+    else if(event.key==='End')next=tabs.length-1;
+    else return;
+    event.preventDefault();callback(tabs[next]);tabs[next].focus();
+  }));
+}
+
+document.querySelectorAll('[data-locale]').forEach((button) => button.addEventListener('click',() => setLocale(button.dataset.locale)));
+function selectWorld(button){selectedWorld=Number(button.dataset.world);expandedRealms=false;renderRealms();}
+function selectRole(button){selectedRole=button.dataset.role;renderCharacters();}
+document.querySelectorAll('[data-world]').forEach((button) => button.addEventListener('click',() => selectWorld(button)));
+document.querySelectorAll('[data-role]').forEach((button) => button.addEventListener('click',() => selectRole(button)));
+keyboardTabs('[data-world]',selectWorld);keyboardTabs('[data-role]',selectRole);
+$('#more-realms').addEventListener('click',() => {expandedRealms=!expandedRealms;renderRealms();});
+$('#year').textContent=String(new Date().getFullYear());
+const menuToggle=$('.nav-toggle');
+function toggleMenu(open){menuToggle.setAttribute('aria-expanded',String(open));$('.nav-links').classList.toggle('is-open',open);}
+menuToggle.addEventListener('click',() => toggleMenu(menuToggle.getAttribute('aria-expanded')!=='true'));
+document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click',() => toggleMenu(false)));
+document.addEventListener('keydown',event => {if(event.key==='Escape' && menuToggle.getAttribute('aria-expanded')==='true'){toggleMenu(false);menuToggle.focus();}});
+setLocale(locale,{updateUrl:false});
