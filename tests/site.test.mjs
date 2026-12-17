@@ -61,10 +61,9 @@ test('static references and anchor targets work under a repository subpath',asyn
   for(const match of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.has(match[1]),match[1]);
   assert.doesNotMatch(html,/(?:src|href|poster)="\/(?!\/)/);
 });
-test('video is web-sized, user-initiated and keyboard-accessible',async()=>{
-  assert.match(html,/<video[^>]*controls[^>]*playsinline[^>]*preload="none"/);
-  assert.doesNotMatch(html,/<video[^>]*autoplay/);
-  assert.ok((await stat(path.join(root,'assets/gameplay.mp4'))).size<8*1024*1024);
+test('no video files are hosted here and motion preferences are respected',async()=>{
+  assert.doesNotMatch(html,/<video/);
+  for(const file of await readdir(path.join(root,'assets'),{recursive:true}))assert.doesNotMatch(file,/\.(?:mp4|webm|mov|avi|mkv)$/i);
   assert.match(html,/class="skip-link"/);
   assert.match(await readFile(path.join(root,'styles.css'),'utf8'),/prefers-reduced-motion/);
 });

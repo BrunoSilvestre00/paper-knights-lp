@@ -1,7 +1,7 @@
 # Paper Knights — landing page
 
 Landing page estática do jogo, com **pt-BR, en-US e es-ES**, bandeiras na navbar,
-assets reais, vídeo de gameplay, exploração dos 36 reinos e personagens por
+assets reais, teaser do YouTube, exploração dos 36 reinos e personagens por
 classe. A identidade acompanha o jogo: papercraft, roxo, dourado e fonte Bree Serif.
 
 ## Executar
@@ -57,8 +57,7 @@ stores: {
 
 Campos vazios mantêm a indicação de lançamento futuro. Não há links de loja
 fictícios na página. O teaser é do YouTube e só carrega depois do clique (sem cookies até lá).
-O vídeo de gameplay não toca automaticamente nem carrega até o visitante
-solicitar. Fontes e imagens são locais; não há rastreamento ou formulários.
+Fontes e imagens são locais; não há rastreamento ou formulários.
 
 ## Idiomas e conteúdo
 
@@ -81,9 +80,8 @@ as imagens a partir de outro checkout, use Python com Pillow:
 python scripts/prepare_assets.py --game /caminho/para/paper-knights
 ```
 
-`assets/gameplay.mp4` contém uma montagem curta de gameplay real, otimizada
-para a web. Para substituí-la, preserve esse nome e atualize `assets/gameplay.webp`
-com a nova imagem de capa.
+Vídeos ficam no YouTube, nunca neste repositório. Para trocar o teaser, mude o ID
+em `index.html` e `app.js`.
 
 Arte, marca e personagens © Bruno Ap. Silvestre. A fonte Bree Serif é distribuída
 sob SIL Open Font License, incluída em `assets/BreeSerif-OFL.txt`. As marcas das

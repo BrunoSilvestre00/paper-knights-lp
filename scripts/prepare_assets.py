@@ -24,19 +24,20 @@ for locale in ['pt_BR','en_US','es_ES']:
     image(f'assets/flags/{locale}.png',f'flags/{locale}.webp',(96,96))
 for icon in ['class_tank','class_melee','class_ranged','book','multiplayer','daily']:
     image(f'assets/icons/{icon}.png',f'icons/{icon}.webp',(128,128),True)
-for source,name in [
-    ('reports/trailer/05_combat.png','gameplay'),
-]:image(source,f'{name}.webp',(1440,810))
-
 for source,box,name in [
     ('02_creation.png',(160,90,1760,990),'teaser'),
+    ('v2_action_0_0.png',(222,0,1686,791),'shot-battle'),
     ('v2_spin_0.png',(178,0,1640,790),'shot-roulette'),
     ('v2_multiplayer.png',(234,48,1754,870),'shot-duel'),
     ('07_compendium.png',(100,78,1820,1008),'shot-compendium'),
 ]:
     im=Image.open(GAME/'reports/trailer'/source).convert('RGB').crop(box)
-    width=1280 if name=='teaser' else 1000
+    width=1280 if name in ('teaser','shot-roulette') else 1000
     im.resize((width,round(width*im.height/im.width)),Image.Resampling.LANCZOS).save(OUT/f'{name}.webp','WEBP',quality=84,method=6)
+
+for name in ['JACKPOT', 'DAILY_STREAK_10', 'DEFEAT_STORMY_SEAS', 'HOME_TEAM', 'DEFEAT_WILD_LEGENDS', 'LOCK_EMPTY']:
+    im=Image.open(GAME/f'assets/achievements/ACH_{name}_achieved.jpg').convert('RGB').resize((260,260),Image.Resampling.LANCZOS)
+    (OUT/'achievements').mkdir(exist_ok=True);im.save(OUT/'achievements'/f'{name.lower()}.webp','WEBP',quality=86,method=6)
 
 def catalog(locale):
     text=(GAME/'localization'/f'{locale}.po').read_text(encoding='utf-8')

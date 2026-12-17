@@ -110,13 +110,6 @@ document.querySelectorAll('[data-role]').forEach((button) => button.addEventList
 keyboardTabs('[data-world]',selectWorld);keyboardTabs('[data-role]',selectRole);
 $('#more-realms').addEventListener('click',() => {expandedRealms=!expandedRealms;renderRealms();});
 $('#year').textContent=String(new Date().getFullYear());
-const video=$('#gameplay-video');
-const playVideo=$('#play-video');
-playVideo.hidden=false;
-function startVideo(){video.play().catch(() => { /* The native controls remain available. */ });}
-playVideo.addEventListener('click',() => {startVideo();video.focus();});
-video.addEventListener('play',() => {playVideo.hidden=true;});
-video.addEventListener('ended',() => {playVideo.hidden=false;});
 // YouTube only loads after the click; without JavaScript the cover is a plain link to the video.
 function startTeaser(event){
   const cover=$('#play-teaser');
