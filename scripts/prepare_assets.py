@@ -29,14 +29,15 @@ for source,name in [
 ]:image(source,f'{name}.webp',(1440,810))
 
 for source,box,name in [
-    ('02_creation.png',(160,90,1760,990),'teaser'),
     ('v2_spin_0.png',(178,0,1640,790),'shot-roulette'),
     ('v2_multiplayer.png',(234,48,1754,870),'shot-duel'),
     ('07_compendium.png',(100,78,1820,1008),'shot-compendium'),
 ]:
     im=Image.open(GAME/'reports/trailer'/source).convert('RGB').crop(box)
-    width=1280 if name=='teaser' else 1000
-    im.resize((width,round(width*im.height/im.width)),Image.Resampling.LANCZOS).save(OUT/f'{name}.webp','WEBP',quality=84,method=6)
+    im.resize((1000,round(1000*im.height/im.width)),Image.Resampling.LANCZOS).save(OUT/f'{name}.webp','WEBP',quality=84,method=6)
+
+# Teaser cover: the same art as the YouTube thumbnail.
+Image.open(GAME/'assets/marketing/steam/store/main_capsule.png').convert('RGB').crop((0,6,1232,699)).save(OUT/'teaser.webp','WEBP',quality=88,method=6)
 
 def catalog(locale):
     text=(GAME/'localization'/f'{locale}.po').read_text(encoding='utf-8')
