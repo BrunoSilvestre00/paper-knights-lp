@@ -74,7 +74,8 @@ for domain in ['default','verdant_fields','rising_sun_lands','frozen_lands','unk
         if bounds:front=front.crop(bounds)
         front.thumbnail((400,480),Image.Resampling.LANCZOS)
         dest=OUT/'characters'/f'{id}.webp';dest.parent.mkdir(exist_ok=True)
-        front.save(dest,'WEBP',quality=88,method=6)
+        # The hero trio has a hand-made sticker outline: never overwrite it.
+        if domain!='default' or not dest.exists():front.save(dest,'WEBP',quality=88,method=6)
         characters.append({'id':id,'role':role,'names':{l:cat.get('CHAR_'+id.upper(),id) for l,cat in catalogs.items()}})
 shutil.copyfile(GAME/'assets/fonts/BreeSerif-Regular.ttf',OUT/'BreeSerif-Regular.ttf')
 shutil.copyfile(GAME/'assets/fonts/OFL.txt',OUT/'BreeSerif-OFL.txt')
