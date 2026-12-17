@@ -45,6 +45,11 @@ test('realms match the campaign and have three localized names',async()=>{
     await stat(path.join(root,`assets/badges/${realm.id}.webp`));
   }
 });
+test('realms are a carousel instead of an expanding grid',async()=>{
+  for(const id of ['realms-track','realms-prev','realms-next','realms-dots'])assert.match(html,new RegExp(`id="${id}"`));
+  assert.doesNotMatch(html,/more-realms/);
+  assert.match(await readFile(path.join(root,'styles.css'),'utf8'),/scroll-snap-type:x mandatory/);
+});
 test('each class has six distinct gallery portraits and translated names',async()=>{
   for(const role of ['tank','melee','ranged'])assert.equal(characters.filter(c=>c.role===role && !c.id.startsWith('default_')).length,6);
   for(const character of characters){

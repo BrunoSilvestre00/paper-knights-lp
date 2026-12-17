@@ -9,7 +9,6 @@ try { savedLocale = localStorage.getItem('paper-knights-locale'); } catch { /* S
 let locale = resolveLocale(new URL(location.href).searchParams.get('lang'),savedLocale,navigator.language,config.defaultLocale);
 let selectedWorld = 0;
 let selectedRole = 'tank';
-let expandedRealms = false;
 
 // Each card's art has its own ribbon and badge slot: [x, y, width, height] as fractions, from the game.
 function place(element,[x,y,width,height]) {
@@ -17,9 +16,8 @@ function place(element,[x,y,width,height]) {
 }
 
 function renderRealms() {
-  const all = realms.filter((realm) => realm.world === selectedWorld);
-  const visible = expandedRealms ? all : all.slice(0,3);
-  $('#realms-grid').replaceChildren(...visible.map((realm) => {
+  const visible = realms.filter((realm) => realm.world === selectedWorld);
+  $('#realms-track').replaceChildren(...visible.map((realm) => {
     const article = document.createElement('article');
     article.className = 'realm-card';
     const art = document.createElement('img');
@@ -33,15 +31,38 @@ function renderRealms() {
     article.append(art,badge,title);
     return article;
   }));
-  const more=$('#more-realms');
-  more.textContent=translations[locale][expandedRealms?'fewerRealms':'moreRealms'];
-  more.setAttribute('aria-expanded',String(expandedRealms));
-  more.setAttribute('aria-controls','realm-panel');
   $('#realm-panel').setAttribute('aria-labelledby',`world-tab-${selectedWorld}`);
   document.querySelectorAll('[data-world]').forEach((button) => {
     const active=Number(button.dataset.world)===selectedWorld;
     button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;
   });
+  syncCarousel();
+}
+
+// Realms carousel: native scrolling (touch, trackpad, arrow keys) plus buttons that move one full page.
+function carousel() {
+  const track=$('#realms-track');
+  const cards=track.children;
+  const step=cards.length>1?cards[1].offsetLeft-cards[0].offsetLeft:track.clientWidth;
+  const perPage=Math.max(1,Math.round(track.clientWidth/step));
+  const pages=Math.ceil(cards.length/perPage);
+  const end=track.scrollWidth-track.clientWidth;
+  const page=track.scrollLeft>=end-4?pages-1:Math.min(pages-1,Math.round(track.scrollLeft/(step*perPage)));
+  return {track,step,perPage,pages,page};
+}
+function syncCarousel() {
+  const {pages,page}=carousel();
+  const dots=$('#realms-dots');
+  if(dots.children.length!==pages)dots.replaceChildren(...Array.from({length:pages},() => document.createElement('span')));
+  [...dots.children].forEach((dot,index) => dot.classList.toggle('is-active',index===page));
+  // aria-disabled keeps the keyboard focus on the button at either end.
+  $('#realms-prev').setAttribute('aria-disabled',String(page===0));
+  $('#realms-next').setAttribute('aria-disabled',String(page===pages-1));
+}
+function moveCarousel(direction) {
+  const {track,step,perPage,pages,page}=carousel();
+  const target=Math.max(0,Math.min(pages-1,page+direction));
+  track.scrollTo({left:target*step*perPage,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
 
 function renderCharacters() {
@@ -105,12 +126,15 @@ function keyboardTabs(selector,callback) {
 }
 
 document.querySelectorAll('[data-locale]').forEach((button) => button.addEventListener('click',() => setLocale(button.dataset.locale)));
-function selectWorld(button){selectedWorld=Number(button.dataset.world);expandedRealms=false;renderRealms();}
+function selectWorld(button){selectedWorld=Number(button.dataset.world);$('#realms-track').scrollTo({left:0,behavior:'instant'});renderRealms();}
 function selectRole(button){selectedRole=button.dataset.role;renderCharacters();}
 document.querySelectorAll('[data-world]').forEach((button) => button.addEventListener('click',() => selectWorld(button)));
 document.querySelectorAll('[data-role]').forEach((button) => button.addEventListener('click',() => selectRole(button)));
 keyboardTabs('[data-world]',selectWorld);keyboardTabs('[data-role]',selectRole);
-$('#more-realms').addEventListener('click',() => {expandedRealms=!expandedRealms;renderRealms();});
+$('#realms-prev').addEventListener('click',() => moveCarousel(-1));
+$('#realms-next').addEventListener('click',() => moveCarousel(1));
+$('#realms-track').addEventListener('scroll',syncCarousel,{passive:true});
+window.addEventListener('resize',syncCarousel);
 $('#year').textContent=String(new Date().getFullYear());
 // YouTube only loads after the click; without JavaScript the cover is a plain link to the video.
 function startTeaser(event){
