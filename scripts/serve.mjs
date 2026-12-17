@@ -11,6 +11,8 @@ createServer(async(req,res)=>{
     // Also preview the GitHub Pages repository subpath locally.
     if(requested.startsWith('/paper-knights-lp/'))requested=requested.slice('/paper-knights-lp'.length);
     if(requested==='/')requested='/index.html';
+    // GitHub Pages also serves /terms as terms.html.
+    if(!path.extname(requested))requested+='.html';
     const absolute=path.resolve(root,'.'+requested);
     if(!absolute.startsWith(root) || requested.includes('/.git') || requested.includes('/node_modules')){res.writeHead(403);res.end();return;}
     const info=await stat(absolute);if(!info.isFile())throw new Error('Not a file');

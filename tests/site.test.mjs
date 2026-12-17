@@ -56,7 +56,7 @@ test('static references and anchor targets work under a repository subpath',asyn
   const refs=[...html.matchAll(/(?:src|href|poster)="\.\/([^"#?]+)"/g)].map(m=>m[1]);
   const css=await readFile(path.join(root,'styles.css'),'utf8');
   refs.push(...[...css.matchAll(/url\(['"]\.\/([^'"]+)['"]\)/g)].map(m=>m[1]));
-  for(const ref of refs)assert.ok((await stat(path.join(root,ref))).isFile(),ref);
+  for(const ref of refs)assert.ok((await stat(path.join(root,path.extname(ref)?ref:`${ref}.html`))).isFile(),ref);
   const ids=new Set([...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]));
   for(const match of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.has(match[1]),match[1]);
   assert.doesNotMatch(html,/(?:src|href|poster)="\/(?!\/)/);
@@ -86,6 +86,6 @@ test('terms and privacy exist in all three languages and are published and linke
     assert.deepEqual(articles.map(a=>a.match(/lang="([^"]+)"/)[1]),Object.keys(translations));
     assert.equal(new Set(articles.map(a=>(a.match(/<(?:h2|li)>/g)||[]).length)).size,1,file);
     for(const article of articles)assert.match(article,/paperknights\.game@gmail\.com/);
-    assert.ok(html.includes(`href="./${file}"`));assert.ok(build.includes(`'${file}'`));
+    assert.ok(html.includes(`href="./${file.replace('.html','')}"`));assert.ok(build.includes(`'${file}'`));
   }
 });
