@@ -2,7 +2,7 @@ export const realms = [
   {
     "id": "verdant_fields",
     "names": {
-      "pt-BR": "Campos Verdejantes",
+      "pt-BR": "Campos\nVerdejantes",
       "en-US": "Verdant Fields",
       "es-ES": "Campos Verdes"
     },
@@ -13,7 +13,7 @@ export const realms = [
   {
     "id": "macucos_farm",
     "names": {
-      "pt-BR": "Fazenda dos Macucos",
+      "pt-BR": "Fazenda dos\nMacucos",
       "en-US": "Macuco's Farm",
       "es-ES": "La Granja de Macuco"
     },
@@ -24,8 +24,8 @@ export const realms = [
   {
     "id": "whispering_woods",
     "names": {
-      "pt-BR": "Bosques Sussurrantes",
-      "en-US": "Whispering Woods",
+      "pt-BR": "Bosques\nSussurrantes",
+      "en-US": "Whispering\nWoods",
       "es-ES": "Bosques Susurrantes"
     },
     "world": 0,
@@ -35,8 +35,8 @@ export const realms = [
   {
     "id": "faerie_garden",
     "names": {
-      "pt-BR": "Jardim Feérico",
-      "en-US": "Faerie Garden",
+      "pt-BR": "Jardim\nFeérico",
+      "en-US": "Faerie\nGarden",
       "es-ES": "Jardín de las Hadas"
     },
     "world": 0,
@@ -46,8 +46,8 @@ export const realms = [
   {
     "id": "forgotten_ruins",
     "names": {
-      "pt-BR": "Ruínas Esquecidas",
-      "en-US": "Forgotten Ruins",
+      "pt-BR": "Ruínas\nEsquecidas",
+      "en-US": "Forgotten\nRuins",
       "es-ES": "Ruinas Olvidadas"
     },
     "world": 0,
@@ -57,8 +57,8 @@ export const realms = [
   {
     "id": "radiant_shores",
     "names": {
-      "pt-BR": "Praias Radiantes",
-      "en-US": "Radiant Shores",
+      "pt-BR": "Praias\nRadiantes",
+      "en-US": "Radiant\nShores",
       "es-ES": "Costas Radiantes"
     },
     "world": 0,
@@ -68,9 +68,9 @@ export const realms = [
   {
     "id": "rising_sun_lands",
     "names": {
-      "pt-BR": "Terras do Sol Nascente",
-      "en-US": "Rising Sun Lands",
-      "es-ES": "Tierras del Sol Naciente"
+      "pt-BR": "Terras do\nSol Nascente",
+      "en-US": "Rising Sun\nLands",
+      "es-ES": "Tierras del\nSol Naciente"
     },
     "world": 0,
     "title": [0.3367,0.621,0.5751,0.2294],
@@ -112,8 +112,8 @@ export const realms = [
   {
     "id": "volcanic_mountains",
     "names": {
-      "pt-BR": "Montanhas Vulcânicas",
-      "en-US": "Volcanic Mountains",
+      "pt-BR": "Montanhas\nVulcânicas",
+      "en-US": "Volcanic\nMountains",
       "es-ES": "Montañas Volcánicas"
     },
     "world": 0,
@@ -123,8 +123,8 @@ export const realms = [
   {
     "id": "danse_macabre",
     "names": {
-      "pt-BR": "Dança Macabra",
-      "en-US": "Danse Macabre",
+      "pt-BR": "Dança\nMacabra",
+      "en-US": "Danse\nMacabre",
       "es-ES": "Danza Macabra"
     },
     "world": 0,
@@ -134,9 +134,9 @@ export const realms = [
   {
     "id": "wild_call",
     "names": {
-      "pt-BR": "Chamado Selvagem",
+      "pt-BR": "Chamado\nSelvagem",
       "en-US": "Wild Call",
-      "es-ES": "Llamada Salvaje"
+      "es-ES": "Llamada\nSalvaje"
     },
     "world": 1,
     "title": [0.3357,0.6523,0.5781,0.2086],
@@ -145,7 +145,7 @@ export const realms = [
   {
     "id": "wild_legends",
     "names": {
-      "pt-BR": "Lendas Selvagens",
+      "pt-BR": "Lendas\nSelvagens",
       "en-US": "Wild Legends",
       "es-ES": "Leyendas Salvajes"
     },
@@ -156,7 +156,7 @@ export const realms = [
   {
     "id": "stormy_seas",
     "names": {
-      "pt-BR": "Mares Tempestuosos",
+      "pt-BR": "Mares\nTempestuosos",
       "en-US": "Stormy Seas",
       "es-ES": "Mares Tormentosos"
     },
@@ -167,9 +167,9 @@ export const realms = [
   {
     "id": "ancient_wisdom",
     "names": {
-      "pt-BR": "Sabedoria Ancestral",
+      "pt-BR": "Sabedoria\nAncestral",
       "en-US": "Ancient Wisdom",
-      "es-ES": "Sabiduría Ancestral"
+      "es-ES": "Sabiduría\nAncestral"
     },
     "world": 1,
     "title": [0.334,0.6804,0.5745,0.18],
@@ -189,9 +189,9 @@ export const realms = [
   {
     "id": "inspiring_atelier",
     "names": {
-      "pt-BR": "Ateliê Inspirador",
-      "en-US": "Inspiring Atelier",
-      "es-ES": "Taller Inspirador"
+      "pt-BR": "Ateliê\nInspirador",
+      "en-US": "Inspiring\nAtelier",
+      "es-ES": "Taller\nInspirador"
     },
     "world": 1,
     "title": [0.3033,0.6929,0.6129,0.1689],
@@ -200,8 +200,8 @@ export const realms = [
   {
     "id": "grand_spectacle",
     "names": {
-      "pt-BR": "Grande Espetáculo",
-      "en-US": "Grand Spectacle",
+      "pt-BR": "Grande\nEspetáculo",
+      "en-US": "Grand\nSpectacle",
       "es-ES": "El Gran Espectáculo"
     },
     "world": 1,
@@ -222,9 +222,9 @@ export const realms = [
   {
     "id": "twisted_nightmares",
     "names": {
-      "pt-BR": "Pesadelos Distorcidos",
-      "en-US": "Twisted Nightmares",
-      "es-ES": "Pesadillas Retorcidas"
+      "pt-BR": "Pesadelos\nDistorcidos",
+      "en-US": "Twisted\nNightmares",
+      "es-ES": "Pesadillas\nRetorcidas"
     },
     "world": 1,
     "title": [0.335,0.6422,0.5848,0.2248],
@@ -233,9 +233,9 @@ export const realms = [
   {
     "id": "elemental_convergence",
     "names": {
-      "pt-BR": "Convergência Elemental",
-      "en-US": "Elemental Convergence",
-      "es-ES": "Convergencia Elemental"
+      "pt-BR": "Convergência\nElemental",
+      "en-US": "Elemental\nConvergence",
+      "es-ES": "Convergencia\nElemental"
     },
     "world": 1,
     "title": [0.3312,0.6756,0.5731,0.1857],
@@ -255,8 +255,8 @@ export const realms = [
   {
     "id": "unknown_cosmos",
     "names": {
-      "pt-BR": "Cosmos Desconhecido",
-      "en-US": "Unknown Cosmos",
+      "pt-BR": "Cosmos\nDesconhecido",
+      "en-US": "Unknown\nCosmos",
       "es-ES": "Cosmos Desconocido"
     },
     "world": 1,
@@ -277,9 +277,9 @@ export const realms = [
   {
     "id": "jade_empire",
     "names": {
-      "pt-BR": "Império de Jade",
+      "pt-BR": "Império\nde Jade",
       "en-US": "Jade Empire",
-      "es-ES": "Imperio de Jade"
+      "es-ES": "Imperio\nde Jade"
     },
     "world": 2,
     "title": [0.3354,0.6734,0.5724,0.193],
@@ -288,9 +288,9 @@ export const realms = [
   {
     "id": "arabian_nights",
     "names": {
-      "pt-BR": "Noites da Arábia",
+      "pt-BR": "Noites\nda Arábia",
       "en-US": "Arabian Nights",
-      "es-ES": "Noches de Arabia"
+      "es-ES": "Noches\nde Arabia"
     },
     "world": 2,
     "title": [0.3326,0.6755,0.5809,0.1892],
@@ -301,7 +301,7 @@ export const realms = [
     "names": {
       "pt-BR": "Palco Eterno",
       "en-US": "Eternal Stage",
-      "es-ES": "Escenario Eterno"
+      "es-ES": "Escenario\nEterno"
     },
     "world": 2,
     "title": [0.3174,0.6947,0.6045,0.1915],
@@ -310,9 +310,9 @@ export const realms = [
   {
     "id": "flavor_festival",
     "names": {
-      "pt-BR": "Festival de Sabores",
-      "en-US": "Flavor Festival",
-      "es-ES": "Festival de Sabores"
+      "pt-BR": "Festival\nde Sabores",
+      "en-US": "Flavor\nFestival",
+      "es-ES": "Festival\nde Sabores"
     },
     "world": 2,
     "title": [0.3108,0.6963,0.609,0.1835],
@@ -321,9 +321,9 @@ export const realms = [
   {
     "id": "toybox",
     "names": {
-      "pt-BR": "Caixa de Brinquedos",
+      "pt-BR": "Caixa de\nBrinquedos",
       "en-US": "Toybox",
-      "es-ES": "Caja de Juguetes"
+      "es-ES": "Caja de\nJuguetes"
     },
     "world": 2,
     "title": [0.2897,0.6823,0.6378,0.2067],
@@ -333,7 +333,7 @@ export const realms = [
     "id": "eternal_christmas",
     "names": {
       "pt-BR": "Natal Eterno",
-      "en-US": "Eternal Christmas",
+      "en-US": "Eternal\nChristmas",
       "es-ES": "Navidad Eterna"
     },
     "world": 2,
@@ -343,9 +343,9 @@ export const realms = [
   {
     "id": "elemental_divergence",
     "names": {
-      "pt-BR": "Divergência Elemental",
-      "en-US": "Elemental Divergence",
-      "es-ES": "Divergencia Elemental"
+      "pt-BR": "Divergência\nElemental",
+      "en-US": "Elemental\nDivergence",
+      "es-ES": "Divergencia\nElemental"
     },
     "world": 2,
     "title": [0.3326,0.6599,0.5795,0.2068],
@@ -354,8 +354,8 @@ export const realms = [
   {
     "id": "glorious_future",
     "names": {
-      "pt-BR": "Futuro Glorioso",
-      "en-US": "Glorious Future",
+      "pt-BR": "Futuro\nGlorioso",
+      "en-US": "Glorious\nFuture",
       "es-ES": "Futuro Glorioso"
     },
     "world": 2,
@@ -365,9 +365,9 @@ export const realms = [
   {
     "id": "deep_space",
     "names": {
-      "pt-BR": "Espaço Profundo",
+      "pt-BR": "Espaço\nProfundo",
       "en-US": "Deep Space",
-      "es-ES": "Espacio Profundo"
+      "es-ES": "Espacio\nProfundo"
     },
     "world": 2,
     "title": [0.3291,0.6563,0.571,0.2004],

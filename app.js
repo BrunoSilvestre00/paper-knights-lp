@@ -25,9 +25,11 @@ function renderRealms() {
     const art = document.createElement('img');
     art.src = `./assets/realms/${realm.id}.webp`;art.alt = '';art.loading='lazy';art.width=700;art.height=536;
     const badge = document.createElement('img');
-    badge.className='realm-badge';badge.src=`./assets/badges/${realm.id}.webp`;badge.alt='';badge.loading='lazy';badge.width=110;badge.height=140;
+    badge.className='realm-badge';badge.src=`./assets/badges/${realm.id}.webp`;badge.alt='';badge.loading='lazy';badge.width=233;badge.height=250;
     const title = document.createElement('h3');title.textContent=realm.names[locale];
     place(badge,realm.badge);place(title,realm.title);
+    // Two-line names shrink with the ribbon's height, as in the game (height in % of the card's width).
+    if(title.textContent.includes('\n'))title.style.fontSize=`${Math.min(6,realm.title[3]*76.6*.36)}cqw`;
     article.append(art,badge,title);
     return article;
   }));

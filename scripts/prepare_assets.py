@@ -7,7 +7,7 @@ from pathlib import Path
 from PIL import Image
 
 HERE=Path(__file__).resolve().parents[1]
-p=argparse.ArgumentParser();p.add_argument('--game',type=Path,required=True);args=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--game',type=Path,required=True);p.add_argument('--badges',type=Path);args=p.parse_args()
 GAME=args.game.resolve();OUT=HERE/'assets';OUT.mkdir(exist_ok=True)
 
 def image(source,target,maxsize,trim=False):
@@ -57,8 +57,11 @@ for group in sorted(domains,key=lambda g:campaign_order.index(g['id']) if g['id'
     if not group.get('playable',True) or id in ['first_stroke','first_erasure','final_sketch']:continue
     if not (GAME/f'assets/stages/cards/{id}.png').exists():continue
     image(f'assets/stages/cards/{id}.png',f'realms/{id}.webp',(700,600))
-    image(f'assets/stages/badges/{id}.png',f'badges/{id}.webp',(150,180),True)
-    realms.append({'id':id,'names':{l:cat.get('STAGE_'+id.upper(),group['name'].get('en',id)) for l,cat in catalogs.items()},'title':rect(id,'title_rect'),'badge':rect(id,'badge_rect')})
+    # Framed badges come from scripts/render_badges.gd; pass its folder with --badges.
+    if args.badges:
+        (OUT/'badges').mkdir(exist_ok=True)
+        Image.open(args.badges/f'{id}.png').convert('RGBA').resize((233,250),Image.Resampling.LANCZOS).save(OUT/'badges'/f'{id}.webp','WEBP',quality=90,method=6)
+    realms.append({'id':id,'names':{l:cat.get('STAGE_'+id.upper()+'_CARD',group['name'].get('en',id)) for l,cat in catalogs.items()},'title':rect(id,'title_rect'),'badge':rect(id,'badge_rect')})
 for index,realm in enumerate(realms):realm['world']=index//12
 
 characters=[]
