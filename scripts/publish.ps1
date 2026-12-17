@@ -40,4 +40,4 @@ if (-not $existingOrigin) { & git remote add origin $expectedUrl }
 & git push -u origin main
 if ($LASTEXITCODE -ne 0) { throw 'Push failed. No force push was attempted.' }
 Write-Output "Repository ready: https://github.com/$expectedRepo"
-Write-Output 'Next: Settings > Pages > GitHub Actions, then Actions > Deploy GitHub Pages > Run workflow.'
+Write-Output 'The push starts the Deploy GitHub Pages workflow.'

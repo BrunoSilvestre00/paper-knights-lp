@@ -26,10 +26,15 @@ for icon in ['class_tank','class_melee','class_ranged','book','multiplayer','dai
     image(f'assets/icons/{icon}.png',f'icons/{icon}.webp',(128,128),True)
 for source,name in [
     ('reports/trailer/05_combat.png','gameplay'),
-    ('reports/trailer/04_slot_machine.png','roulette'),
-    ('reports/trailer/v2_multiplayer.png','multiplayer'),
-    ('reports/trailer/07_compendium.png','compendium'),
 ]:image(source,f'{name}.webp',(1440,810))
+
+for source,box,name in [
+    ('v2_spin_0.png',(178,0,1640,790),'shot-roulette'),
+    ('v2_multiplayer.png',(234,48,1754,870),'shot-duel'),
+    ('07_compendium.png',(100,78,1820,1008),'shot-compendium'),
+]:
+    im=Image.open(GAME/'reports/trailer'/source).convert('RGB').crop(box)
+    im.resize((1000,round(1000*im.height/im.width)),Image.Resampling.LANCZOS).save(OUT/f'{name}.webp','WEBP',quality=84,method=6)
 
 def catalog(locale):
     text=(GAME/'localization'/f'{locale}.po').read_text(encoding='utf-8')
@@ -39,6 +44,10 @@ domains=json.loads((GAME/'resources/stages/domains.json').read_text(encoding='ut
 stage_source=(GAME/'resources/stages/stage_catalog.gd').read_text(encoding='utf-8')
 campaign_block=stage_source.split('const PLAYABLE_IDS := [',1)[1].split(']',1)[0]
 campaign_order=re.findall(r'&"([^"]+)"',campaign_block)
+def rect(stage,key):
+    # Position of the ribbon/badge slot inside the card, as the game uses it.
+    text=(GAME/f'resources/stages/{stage}.tres').read_text(encoding='utf-8')
+    return [float(v) for v in re.search(key+r' = Rect2\(([^)]*)\)',text).group(1).split(',')]
 realms=[]
 for group in sorted(domains,key=lambda g:campaign_order.index(g['id']) if g['id'] in campaign_order else 999):
     id=group['id'];order=group.get('order',999)
@@ -46,7 +55,7 @@ for group in sorted(domains,key=lambda g:campaign_order.index(g['id']) if g['id'
     if not (GAME/f'assets/stages/cards/{id}.png').exists():continue
     image(f'assets/stages/cards/{id}.png',f'realms/{id}.webp',(700,600))
     image(f'assets/stages/badges/{id}.png',f'badges/{id}.webp',(150,180),True)
-    realms.append({'id':id,'names':{l:cat.get('STAGE_'+id.upper(),group['name'].get('en',id)) for l,cat in catalogs.items()}})
+    realms.append({'id':id,'names':{l:cat.get('STAGE_'+id.upper(),group['name'].get('en',id)) for l,cat in catalogs.items()},'title':rect(id,'title_rect'),'badge':rect(id,'badge_rect')})
 for index,realm in enumerate(realms):realm['world']=index//12
 
 characters=[]

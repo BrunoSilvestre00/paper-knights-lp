@@ -11,6 +11,11 @@ let selectedWorld = 0;
 let selectedRole = 'tank';
 let expandedRealms = false;
 
+// Each card's art has its own ribbon and badge slot: [x, y, width, height] as fractions, from the game.
+function place(element,[x,y,width,height]) {
+  Object.assign(element.style,{left:`${x*100}%`,top:`${y*100}%`,width:`${width*100}%`,height:`${height*100}%`});
+}
+
 function renderRealms() {
   const all = realms.filter((realm) => realm.world === selectedWorld);
   const visible = expandedRealms ? all : all.slice(0,3);
@@ -22,6 +27,7 @@ function renderRealms() {
     const badge = document.createElement('img');
     badge.className='realm-badge';badge.src=`./assets/badges/${realm.id}.webp`;badge.alt='';badge.loading='lazy';badge.width=110;badge.height=140;
     const title = document.createElement('h3');title.textContent=realm.names[locale];
+    place(badge,realm.badge);place(title,realm.title);
     article.append(art,badge,title);
     return article;
   }));
@@ -104,6 +110,14 @@ document.querySelectorAll('[data-role]').forEach((button) => button.addEventList
 keyboardTabs('[data-world]',selectWorld);keyboardTabs('[data-role]',selectRole);
 $('#more-realms').addEventListener('click',() => {expandedRealms=!expandedRealms;renderRealms();});
 $('#year').textContent=String(new Date().getFullYear());
+const video=$('#gameplay-video');
+const playVideo=$('#play-video');
+playVideo.hidden=false;
+function startVideo(){video.play().catch(() => { /* The native controls remain available. */ });}
+playVideo.addEventListener('click',() => {startVideo();video.focus();});
+video.addEventListener('play',() => {playVideo.hidden=true;});
+video.addEventListener('ended',() => {playVideo.hidden=false;});
+$('#watch').addEventListener('click',startVideo);
 const menuToggle=$('.nav-toggle');
 function toggleMenu(open){menuToggle.setAttribute('aria-expanded',String(open));$('.nav-links').classList.toggle('is-open',open);}
 menuToggle.addEventListener('click',() => toggleMenu(menuToggle.getAttribute('aria-expanded')!=='true'));

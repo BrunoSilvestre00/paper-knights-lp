@@ -3,5 +3,5 @@ export default {
   name: 'Paper Knights',
   author: 'Bruno Ap. Silvestre',
   stores: { steam: '', itch: '', play: '' },
-  defaultLocale: 'pt-BR',
+  defaultLocale: 'en-US',
 };

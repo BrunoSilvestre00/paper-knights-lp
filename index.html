@@ -5,16 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#281238">
   <meta name="description" content="Um pequeno mundo de papel. Grandes decisões. Conheça Paper Knights, uma aventura de estratégia por turnos com roletas e mais de 100 personagens.">
+  <link rel="canonical" href="https://brunosilvestre00.github.io/paper-knights-lp/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Paper Knights">
+  <meta property="og:url" content="https://brunosilvestre00.github.io/paper-knights-lp/">
   <meta property="og:title" content="Paper Knights — Sua próxima jogada muda tudo">
   <meta property="og:description" content="Monte seu trio, combine sinergias e conquiste um mundo feito de papel.">
   <meta property="og:image" content="https://brunosilvestre00.github.io/paper-knights-lp/assets/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Paper Knights">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
   <title>Paper Knights — Sua próxima jogada muda tudo</title>
   <link rel="icon" type="image/webp" href="./assets/favicon.webp">
   <link rel="preload" href="./assets/BreeSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./assets/hero.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Paper Knights","url":"https://brunosilvestre00.github.io/paper-knights-lp/","image":"https://brunosilvestre00.github.io/paper-knights-lp/assets/social.jpg","genre":["Strategy","Turn-based strategy"],"gamePlatform":["Windows","Linux","Android"],"playMode":["SinglePlayer","MultiPlayer"],"inLanguage":["pt-BR","en","zh-CN","es","ru","de","fr","ja","ko","pl"],"author":{"@type":"Person","name":"Bruno Ap. Silvestre"}}</script>
   <script type="module" src="./app.js"></script>
 </head>
 <body>
@@ -45,7 +53,7 @@
           <p class="eyebrow light"><span class="tiny-crown" aria-hidden="true">♛</span> <span data-i18n="heroEyebrow">UM MUNDO DE PAPEL. UMA GRANDE AVENTURA.</span></p>
           <h1 id="hero-title"><span data-i18n="heroTitle">Pequenos cavaleiros.</span><span class="gold" data-i18n="heroTitleGold">Grandes decisões.</span></h1>
           <p class="hero-description" data-i18n="heroBody">Monte seu trio, gire a roleta e transforme cada combinação em uma nova estratégia. A próxima grande batalha acontece sobre a mesa.</p>
-          <div class="hero-actions"><a class="button" href="#gameplay"><svg width="17" height="18" viewBox="0 0 18 20" aria-hidden="true"><path d="M2 1 17 10 2 19Z" fill="currentColor"/></svg><span data-i18n="heroAction">Veja em ação</span></a><a class="text-link" href="#realms" data-i18n="heroExplore">Explore os reinos</a></div>
+          <div class="hero-actions"><a class="button" id="watch" href="#gameplay"><svg width="17" height="18" viewBox="0 0 18 20" aria-hidden="true"><path d="M2 1 17 10 2 19Z" fill="currentColor"/></svg><span data-i18n="heroAction">Veja em ação</span></a><a class="text-link" href="#realms" data-i18n="heroExplore">Explore os reinos</a></div>
           <p class="development-note" data-i18n="development">Uma aventura independente em desenvolvimento</p>
         </div>
         <div class="hero-party" aria-hidden="true">
@@ -73,10 +81,15 @@
         </div>
         <div class="gameplay-media">
           <div class="media-pin" aria-hidden="true"></div>
-          <div class="video-frame"><video id="gameplay-video" controls playsinline preload="none" poster="./assets/gameplay.webp" data-i18n-aria="videoLabel" aria-label="Gameplay de Paper Knights"><source src="./assets/gameplay.mp4" type="video/mp4"><span data-i18n="videoFallback">Seu navegador não consegue reproduzir este vídeo.</span></video></div>
+          <div class="video-frame"><video id="gameplay-video" controls playsinline preload="none" poster="./assets/gameplay.webp" data-i18n-aria="videoLabel" aria-label="Gameplay de Paper Knights"><source src="./assets/gameplay.mp4" type="video/mp4"><span data-i18n="videoFallback">Seu navegador não consegue reproduzir este vídeo.</span></video><button type="button" class="play-overlay" id="play-video" aria-label="Veja em ação" data-i18n-aria="heroAction" hidden><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M2 1 17 10 2 19Z" fill="currentColor"/></svg></button></div>
           <div class="screenshot-note"><span aria-hidden="true">✦</span><span data-i18n="realGameplay">Gameplay real. Peças de papel, batalhas de verdade.</span></div>
           <img class="floating-knight" src="./assets/characters/verdant_fields_melee.webp" width="150" height="205" alt="" aria-hidden="true" loading="lazy">
         </div>
+      </div>
+      <div class="container shots">
+        <figure><img src="./assets/shot-roulette.webp" width="1000" height="540" alt="" loading="lazy"><figcaption data-i18n="shotSpin">Puxe a alavanca e torça pela combinação.</figcaption></figure>
+        <figure><img src="./assets/shot-duel.webp" width="1000" height="541" alt="" loading="lazy"><figcaption data-i18n="shotDuel">Dois reinos, um tabuleiro: cada metade tem dono.</figcaption></figure>
+        <figure><img src="./assets/shot-compendium.webp" width="1000" height="541" alt="" loading="lazy"><figcaption data-i18n="shotBook">Complete o compêndio com cada peça que conquistar.</figcaption></figure>
       </div>
     </section>
 

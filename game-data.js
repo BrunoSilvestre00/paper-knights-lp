@@ -6,7 +6,9 @@ export const realms = [
       "en-US": "Verdant Fields",
       "es-ES": "Campos Verdes"
     },
-    "world": 0
+    "world": 0,
+    "title": [0.3338,0.6725,0.5768,0.1886],
+    "badge": [0.0236,0.5647,0.2775,0.3896]
   },
   {
     "id": "macucos_farm",
@@ -15,7 +17,9 @@ export const realms = [
       "en-US": "Macuco's Farm",
       "es-ES": "La Granja de Macuco"
     },
-    "world": 0
+    "world": 0,
+    "title": [0.3361,0.6102,0.5788,0.2441],
+    "badge": [0.0269,0.5697,0.2787,0.388]
   },
   {
     "id": "whispering_woods",
@@ -24,7 +28,9 @@ export const realms = [
       "en-US": "Whispering Woods",
       "es-ES": "Bosques Susurrantes"
     },
-    "world": 0
+    "world": 0,
+    "title": [0.315,0.6037,0.6104,0.2515],
+    "badge": [0.0289,0.5696,0.2628,0.393]
   },
   {
     "id": "faerie_garden",
@@ -33,7 +39,9 @@ export const realms = [
       "en-US": "Faerie Garden",
       "es-ES": "Jardín de las Hadas"
     },
-    "world": 0
+    "world": 0,
+    "title": [0.3361,0.617,0.5816,0.2412],
+    "badge": [0.0269,0.5768,0.2787,0.3848]
   },
   {
     "id": "forgotten_ruins",
@@ -42,7 +50,9 @@ export const realms = [
       "en-US": "Forgotten Ruins",
       "es-ES": "Ruinas Olvidadas"
     },
-    "world": 0
+    "world": 0,
+    "title": [0.3361,0.6823,0.571,0.1837],
+    "badge": [0.0222,0.5648,0.2813,0.3947]
   },
   {
     "id": "radiant_shores",
@@ -51,7 +61,9 @@ export const realms = [
       "en-US": "Radiant Shores",
       "es-ES": "Costas Radiantes"
     },
-    "world": 0
+    "world": 0,
+    "title": [0.3383,0.6384,0.5774,0.2204],
+    "badge": [0.0251,0.5703,0.2804,0.3903]
   },
   {
     "id": "rising_sun_lands",
@@ -60,7 +72,9 @@ export const realms = [
       "en-US": "Rising Sun Lands",
       "es-ES": "Tierras del Sol Naciente"
     },
-    "world": 0
+    "world": 0,
+    "title": [0.3367,0.621,0.5751,0.2294],
+    "badge": [0.0273,0.5724,0.277,0.3793]
   },
   {
     "id": "frozen_lands",
@@ -69,7 +83,9 @@ export const realms = [
       "en-US": "Frozen Lands",
       "es-ES": "Tierras Heladas"
     },
-    "world": 0
+    "world": 0,
+    "title": [0.3362,0.6733,0.5743,0.1769],
+    "badge": [0.026,0.5583,0.2785,0.3833]
   },
   {
     "id": "lawless_lands",
@@ -78,7 +94,9 @@ export const realms = [
       "en-US": "Lawless Lands",
       "es-ES": "Tierras sin Ley"
     },
-    "world": 0
+    "world": 0,
+    "title": [0.3357,0.6804,0.5742,0.1813],
+    "badge": [0.0234,0.5691,0.2789,0.3901]
   },
   {
     "id": "eternal_sands",
@@ -87,7 +105,9 @@ export const realms = [
       "en-US": "Eternal Sands",
       "es-ES": "Arenas Eternas"
     },
-    "world": 0
+    "world": 0,
+    "title": [0.3367,0.6463,0.5829,0.2203],
+    "badge": [0.0304,0.5856,0.2694,0.3719]
   },
   {
     "id": "volcanic_mountains",
@@ -96,7 +116,9 @@ export const realms = [
       "en-US": "Volcanic Mountains",
       "es-ES": "Montañas Volcánicas"
     },
-    "world": 0
+    "world": 0,
+    "title": [0.3017,0.6829,0.6048,0.1811],
+    "badge": [0.0195,0.5843,0.2536,0.3563]
   },
   {
     "id": "danse_macabre",
@@ -105,7 +127,9 @@ export const realms = [
       "en-US": "Danse Macabre",
       "es-ES": "Danza Macabra"
     },
-    "world": 0
+    "world": 0,
+    "title": [0.3326,0.6756,0.5809,0.1912],
+    "badge": [0.0209,0.5656,0.2796,0.3927]
   },
   {
     "id": "wild_call",
@@ -114,7 +138,9 @@ export const realms = [
       "en-US": "Wild Call",
       "es-ES": "Llamada Salvaje"
     },
-    "world": 1
+    "world": 1,
+    "title": [0.3357,0.6523,0.5781,0.2086],
+    "badge": [0.0234,0.5693,0.2818,0.3921]
   },
   {
     "id": "wild_legends",
@@ -123,7 +149,9 @@ export const realms = [
       "en-US": "Wild Legends",
       "es-ES": "Leyendas Salvajes"
     },
-    "world": 1
+    "world": 1,
+    "title": [0.3261,0.6706,0.5924,0.209],
+    "badge": [0.0238,0.5795,0.2735,0.3786]
   },
   {
     "id": "stormy_seas",
@@ -132,7 +160,9 @@ export const realms = [
       "en-US": "Stormy Seas",
       "es-ES": "Mares Tormentosos"
     },
-    "world": 1
+    "world": 1,
+    "title": [0.3381,0.6334,0.5708,0.2114],
+    "badge": [0.0289,0.5742,0.2745,0.3761]
   },
   {
     "id": "ancient_wisdom",
@@ -141,7 +171,9 @@ export const realms = [
       "en-US": "Ancient Wisdom",
       "es-ES": "Sabiduría Ancestral"
     },
-    "world": 1
+    "world": 1,
+    "title": [0.334,0.6804,0.5745,0.18],
+    "badge": [0.0259,0.5704,0.2746,0.3853]
   },
   {
     "id": "royal_court",
@@ -150,7 +182,9 @@ export const realms = [
       "en-US": "Royal Court",
       "es-ES": "Corte Real"
     },
-    "world": 1
+    "world": 1,
+    "title": [0.3104,0.7123,0.6076,0.1751],
+    "badge": [0.0247,0.6053,0.2569,0.3575]
   },
   {
     "id": "inspiring_atelier",
@@ -159,7 +193,9 @@ export const realms = [
       "en-US": "Inspiring Atelier",
       "es-ES": "Taller Inspirador"
     },
-    "world": 1
+    "world": 1,
+    "title": [0.3033,0.6929,0.6129,0.1689],
+    "badge": [0.0208,0.5841,0.2546,0.3513]
   },
   {
     "id": "grand_spectacle",
@@ -168,7 +204,9 @@ export const realms = [
       "en-US": "Grand Spectacle",
       "es-ES": "El Gran Espectáculo"
     },
-    "world": 1
+    "world": 1,
+    "title": [0.3298,0.6188,0.5863,0.2421],
+    "badge": [0.0266,0.5821,0.2802,0.386]
   },
   {
     "id": "faith_in_ashes",
@@ -177,7 +215,9 @@ export const realms = [
       "en-US": "Faith in Ashes",
       "es-ES": "Fe en Cenizas"
     },
-    "world": 1
+    "world": 1,
+    "title": [0.3233,0.6965,0.5912,0.1852],
+    "badge": [0.0243,0.5831,0.2663,0.3686]
   },
   {
     "id": "twisted_nightmares",
@@ -186,7 +226,9 @@ export const realms = [
       "en-US": "Twisted Nightmares",
       "es-ES": "Pesadillas Retorcidas"
     },
-    "world": 1
+    "world": 1,
+    "title": [0.335,0.6422,0.5848,0.2248],
+    "badge": [0.0229,0.5634,0.2815,0.3943]
   },
   {
     "id": "elemental_convergence",
@@ -195,7 +237,9 @@ export const realms = [
       "en-US": "Elemental Convergence",
       "es-ES": "Convergencia Elemental"
     },
-    "world": 1
+    "world": 1,
+    "title": [0.3312,0.6756,0.5731,0.1857],
+    "badge": [0.0205,0.5647,0.2796,0.3927]
   },
   {
     "id": "steam_valley",
@@ -204,7 +248,9 @@ export const realms = [
       "en-US": "Steam Valley",
       "es-ES": "Valle de Vapor"
     },
-    "world": 1
+    "world": 1,
+    "title": [0.3165,0.7107,0.602,0.1709],
+    "badge": [0.0272,0.6031,0.2578,0.3563]
   },
   {
     "id": "unknown_cosmos",
@@ -213,7 +259,9 @@ export const realms = [
       "en-US": "Unknown Cosmos",
       "es-ES": "Cosmos Desconocido"
     },
-    "world": 1
+    "world": 1,
+    "title": [0.3354,0.6326,0.5795,0.224],
+    "badge": [0.0243,0.5733,0.2771,0.3794]
   },
   {
     "id": "lost_kingdom",
@@ -222,7 +270,9 @@ export const realms = [
       "en-US": "Lost Kingdom",
       "es-ES": "Reino Perdido"
     },
-    "world": 2
+    "world": 2,
+    "title": [0.3354,0.6447,0.5851,0.2265],
+    "badge": [0.0225,0.5675,0.2854,0.3984]
   },
   {
     "id": "jade_empire",
@@ -231,7 +281,9 @@ export const realms = [
       "en-US": "Jade Empire",
       "es-ES": "Imperio de Jade"
     },
-    "world": 2
+    "world": 2,
+    "title": [0.3354,0.6734,0.5724,0.193],
+    "badge": [0.0243,0.567,0.2771,0.3874]
   },
   {
     "id": "arabian_nights",
@@ -240,7 +292,9 @@ export const realms = [
       "en-US": "Arabian Nights",
       "es-ES": "Noches de Arabia"
     },
-    "world": 2
+    "world": 2,
+    "title": [0.3326,0.6755,0.5809,0.1892],
+    "badge": [0.0208,0.565,0.2813,0.3929]
   },
   {
     "id": "eternal_stage",
@@ -249,7 +303,9 @@ export const realms = [
       "en-US": "Eternal Stage",
       "es-ES": "Escenario Eterno"
     },
-    "world": 2
+    "world": 2,
+    "title": [0.3174,0.6947,0.6045,0.1915],
+    "badge": [0.0257,0.6023,0.2597,0.3582]
   },
   {
     "id": "flavor_festival",
@@ -258,7 +314,9 @@ export const realms = [
       "en-US": "Flavor Festival",
       "es-ES": "Festival de Sabores"
     },
-    "world": 2
+    "world": 2,
+    "title": [0.3108,0.6963,0.609,0.1835],
+    "badge": [0.0225,0.5988,0.2595,0.3638]
   },
   {
     "id": "toybox",
@@ -267,7 +325,9 @@ export const realms = [
       "en-US": "Toybox",
       "es-ES": "Caja de Juguetes"
     },
-    "world": 2
+    "world": 2,
+    "title": [0.2897,0.6823,0.6378,0.2067],
+    "badge": [0.0158,0.6178,0.2603,0.3591]
   },
   {
     "id": "eternal_christmas",
@@ -276,7 +336,9 @@ export const realms = [
       "en-US": "Eternal Christmas",
       "es-ES": "Navidad Eterna"
     },
-    "world": 2
+    "world": 2,
+    "title": [0.3376,0.6475,0.58,0.2077],
+    "badge": [0.0236,0.5656,0.2818,0.3915]
   },
   {
     "id": "elemental_divergence",
@@ -285,7 +347,9 @@ export const realms = [
       "en-US": "Elemental Divergence",
       "es-ES": "Divergencia Elemental"
     },
-    "world": 2
+    "world": 2,
+    "title": [0.3326,0.6599,0.5795,0.2068],
+    "badge": [0.0221,0.564,0.2779,0.3904]
   },
   {
     "id": "glorious_future",
@@ -294,7 +358,9 @@ export const realms = [
       "en-US": "Glorious Future",
       "es-ES": "Futuro Glorioso"
     },
-    "world": 2
+    "world": 2,
+    "title": [0.3361,0.6112,0.5788,0.2441],
+    "badge": [0.0276,0.576,0.2754,0.3805]
   },
   {
     "id": "deep_space",
@@ -303,7 +369,9 @@ export const realms = [
       "en-US": "Deep Space",
       "es-ES": "Espacio Profundo"
     },
-    "world": 2
+    "world": 2,
+    "title": [0.3291,0.6563,0.571,0.2004],
+    "badge": [0.0207,0.5594,0.2779,0.3904]
   },
   {
     "id": "grand_game",
@@ -312,7 +380,9 @@ export const realms = [
       "en-US": "Grand Game",
       "es-ES": "Gran Juego"
     },
-    "world": 2
+    "world": 2,
+    "title": [0.3319,0.6808,0.5872,0.1953],
+    "badge": [0.0317,0.5906,0.2628,0.3632]
   },
   {
     "id": "retroverse",
@@ -321,7 +391,9 @@ export const realms = [
       "en-US": "Retroverse",
       "es-ES": "Retroverso"
     },
-    "world": 2
+    "world": 2,
+    "title": [0.3197,0.6878,0.6058,0.191],
+    "badge": [0.0357,0.6202,0.2434,0.3369]
   }
 ];
 export const characters = [

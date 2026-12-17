@@ -24,7 +24,7 @@ test('language resolution respects explicit URLs, saved preference, then browser
   assert.equal(resolveLocale(null,'en_US','pt-BR'),'en-US');
   assert.equal(resolveLocale(null,null,'pt-PT'),'pt-BR');
   assert.equal(resolveLocale('invalid',null,'es-MX'),'es-ES');
-  assert.equal(resolveLocale(null,null,'ja-JP'),'pt-BR');
+  assert.equal(resolveLocale(null,null,'ja-JP'),'en-US');
 });
 test('store links are honestly coming soon, with all three platform icons',()=>{
   assert.deepEqual(Object.keys(config.stores),['steam','itch','play']);

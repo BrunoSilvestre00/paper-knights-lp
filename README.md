@@ -37,10 +37,8 @@ confere que está no repositório desta landing page e não usa force push.
 4. O workflow valida e publica a página. A URL esperada é
    `https://brunosilvestre00.github.io/paper-knights-lp/`.
 
-A publicação é manual para você decidir quando colocar a página no ar.
-O workflow `Validate site` roda em pushes para `main` e em pull requests.
-Se quiser deploy automático, adicione `push: { branches: [main] }` ao `on` de
-`.github/workflows/pages.yml` depois da configuração inicial.
+Todo push para `main` valida e publica a página automaticamente. O workflow
+também pode ser iniciado à mão em **Actions → Deploy GitHub Pages**.
 
 Referência: [workflows do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 

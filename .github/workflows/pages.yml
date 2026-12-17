@@ -1,6 +1,8 @@
 name: Deploy GitHub Pages
-# Start manually after choosing Settings > Pages > Source > GitHub Actions.
+# Publishes every push to main; it can also be started by hand.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
